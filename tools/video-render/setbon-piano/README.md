@@ -11,18 +11,22 @@ make it play an étude from its MIDI and hands file.
    fingers on 54-64%, within one finger on 85-96%).
 2. `node render.js engine.wasm out/etude1-play.json out/v3.f32 511 133` computes the sound (float32
    stereo, 48 kHz). 511 is version 3, 63 is version 2. It runs at about a third of real time, so
-   the étude takes 7 to 8 minutes; run versions side by side. `engine.wasm` is not kept here: take
-   it from the artifact's files.
+   the étude takes 3 to 8 minutes; run versions side by side. `engine.wasm` is not kept here: take
+   it from the version 3 page's files, and render again when it changes (compare the sha256).
 3. `python master.py out/v3.f32 ...` sets the level (see its docstring).
 
-Checked by rendering the page's Revolutionary étude: correlation 0.993 (version 3) and 0.989
-(version 2) with the page's own recordings, no time offset.
+Checked by rendering the page's Revolutionary étude: correlation 0.993 (version 3, both engines
+below) and 0.989 (version 2, first engine only) with the page's own recordings, no time offset.
 
 ## Étude 1 (2026-12-30)
 
 - Page: "Étude 1 on Setbon's Piano" (artifact ABtJ8WscFaoFxSGYHT2Ekt), a copy of version 3 with the
   étude as its only piece, opening on the hands. The version 3 page itself was not changed.
-- Page levels: version 3 gain 0.0363 (peak 0.87, -18.2 LUFS), version 2 gain 0.0522 (same loudness).
+- Engine: that of the version 3 page as updated 2026-12-30 23:14 UTC (sha256 `fb4b4e3d`...; every key
+  set by itself against a real grand). The first try used `9fa71e4a`... Timing is the same with both
+  (0 ms apart); the main measured difference is 3 dB less at 60-125 Hz.
+- Page levels: version 3 gain 0.0308 (peak 0.87, set by the chord at 1:16.3, -20.2 LUFS), version 2
+  gain 0.0415 (same loudness). For the player's seat, version 3 x 1.084 as on the version 3 page.
 - Sound for the video: `character/build/audio/ethude1_27_setbon_piano.mp3`, made with
   `python master.py v3.f32 vid.wav --lufs -14.4 --limit .9 --delay 6 --end 130.9 --fade .4`
   (as loud as the recording in final 43, attacks at the same place). To put it under the final:
